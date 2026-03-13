@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ballistics Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>External Ballistics Calculator</h1>
+    <p>Point-mass trajectory solver with G1/G7 drag models</p>
+  </header>
+
+  <main>
+    <section id="inputs">
+      <h2>Cartridge &amp; Bullet</h2>
+      <label>Preset
+        <select id="preset">
+          <option value="">-- Custom --</option>
+          <option value="308" selected>.308 Win 168gr SMK</option>
+          <option value="223">.223 Rem 77gr SMK</option>
+          <option value="65cm">6.5 Creedmoor 140gr ELD-M</option>
+          <option value="300wm">.300 Win Mag 190gr SMK</option>
+        </select>
+      </label>
+      <label>Muzzle Velocity (fps)<input type="number" id="muzzleVelocity" value="2700" step="1"></label>
+      <label>Bullet Weight (gr)<input type="number" id="bulletWeight" value="168" step="0.1"></label>
+      <label>Ballistic Coefficient<input type="number" id="bc" value="0.462" step="0.001"></label>
+      <label>Drag Model
+        <select id="dragModel">
+          <option value="G1">G1</option>
+          <option value="G7">G7</option>
+        </select>
+      </label>
+
+      <h2>Sight &amp; Zero</h2>
+      <label>Zero Range (yds)<input type="number" id="zeroRange" value="100" step="1"></label>
+      <label>Sight Height (in)<input type="number" id="sightHeight" value="1.5" step="0.1"></label>
+
+      <h2>Environment</h2>
+      <label>Temperature (&deg;F)<input type="number" id="temp" value="59" step="1"></label>
+      <label>Altitude (ft)<input type="number" id="altitude" value="0" step="100"></label>
+      <label>Pressure (inHg)<input type="number" id="pressure" value="29.92" step="0.01"></label>
+
+      <h2>Wind</h2>
+      <label>Wind Speed (mph)<input type="number" id="windSpeed" value="10" step="0.5"></label>
+      <label>Wind Angle (&deg;)<input type="number" id="windAngle" value="90" step="1"></label>
+      <p class="hint">0&deg; = headwind, 90&deg; = full cross right, 180&deg; = tailwind</p>
+
+      <h2>Shooting Angle</h2>
+      <label>Angle (&deg;)<input type="number" id="shootingAngle" value="0" step="0.5"></label>
+
+      <button id="calculate">Calculate Trajectory</button>
+    </section>
+
+    <section id="results" style="display:none;">
+      <h2>Trajectory Table</h2>
+      <div class="table-controls">
+        <label><input type="checkbox" id="showMOA" checked> MOA</label>
+        <label><input type="checkbox" id="showMils"> MILs</label>
+      </div>
+      <div id="table-container">
+        <!-- Table rendered here by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Point-mass solver using standard G1/G7 drag functions.
+       Not a substitute for actual field verification.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
